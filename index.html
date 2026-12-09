@@ -4,25 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dear Days</title>
+  <meta name="theme-color" content="#faf8f5">
+
+  <title>Dear Days — Your Personal Journal</title>
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/App.css">
 </head>
+
 <body>
-  <h1>Dear Days</h1>
-  <p>Your little space for memories, reflection and growth.</p>
+  <div id="app"></div>
+  <div id="toasts"></div>
 
-  <script type="module">
-    import { supabase } from "./js/supabase.js";
-
-    const { data, error } = await supabase.auth.getSession();
-
-    console.log(
-      "Supabase connected:",
-      !error,
-      "| signed in:",
-      !!data.session
-    );
-
-    if (error) console.error(error.message);
-  </script>
+  <script type="module" src="./js/App.js"></script>
 </body>
 </html>
