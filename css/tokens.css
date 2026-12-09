@@ -1,0 +1,32 @@
+/* Dear Days design tokens */
+:root {
+  /* Colour: ink + lavender paper, grape as the brand, sticker-bright accents */
+  --ink: #241B4B;
+  --muted: #5E5882;
+  --paper: #F5F2FF;
+  --surface: #FFFFFF;
+  --line: #DDD6F5;
+  --grape: #6C4DF6;
+  --grape-d: #4B31C9;
+  --sun: #FFC83D;
+  --coral: #FF6F59;
+  --mint: #35C6A5;
+  --sky: #4DA3FF;
+  --pink: #FF8DBB;
+  --ok: #0E7A5F;
+  --bad: #C2253B;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(2rem, 1.5rem + 2vw, 3rem);
+
+  /* Space and shape */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-sm: 12px; --r-md: 18px; --r-lg: 28px; --r-pill: 999px;
+  --lift: 0 5px 0 var(--ink);
+}
