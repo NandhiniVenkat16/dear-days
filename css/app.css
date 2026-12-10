@@ -65,7 +65,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .tab[aria-current="page"] { background: var(--ink); color: #fff; }
 .tab[aria-current="page"] .ico { animation: pop .3s ease-out; }
 .ico svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#main { max-width: 980px; padding: var(--s6) clamp(16px, 4vw, 56px) var(--s7); }
+.shell #main { max-width: 980px; padding: var(--s6) clamp(16px, 4vw, 56px) var(--s7); }
 .stack { display: grid; gap: var(--s5); }
 .page-title { font-size: var(--step-3); font-weight: 800; }
 .section-title { margin-bottom: var(--s4); font-size: var(--step-2); font-weight: 800; }
@@ -105,7 +105,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .nav { position: fixed; inset: auto 0 0 0; z-index: 20; flex-direction: row; gap: 0; height: auto; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-top: 2px solid var(--ink); background: #fff; }
   .brand { display: none; }
   .tab { flex: 1; flex-direction: column; gap: 2px; padding: 8px 2px; font-size: .75rem; text-align: center; }
-  #main { padding-bottom: 110px; }
+  .shell #main { padding-bottom: 110px; }
   #toasts { bottom: 90px; }
   .auth { grid-template-columns: 1fr; }
   .auth-art { min-height: 190px; padding: 24px; }
