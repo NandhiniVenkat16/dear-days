@@ -1,21 +1,24 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#faf8f5">
-
-  <title>Dear Days — Your Personal Journal</title>
-
-  <link rel="stylesheet" href="./css/tokens.css">
-  <link rel="stylesheet" href="./css/App.css">
+  <meta charset="utf-8">
+  <title>Dear Days</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dear Days is a private journal for the moments you want to keep.">
+  <meta name="theme-color" content="#F5F2FF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/boot.js"></script>
 </head>
-
 <body>
-  <div id="app"></div>
-  <div id="toasts"></div>
-
-  <script type="module" src="./js/App.js"></script>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app"><p class="boot" role="status">Loading Dear Days…</p></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <noscript><p class="boot">Dear Days needs JavaScript to run.</p></noscript>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
