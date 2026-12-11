@@ -1,0 +1,112 @@
+/* Dear Days design tokens */
+:root {
+  /* Colour: ink + lavender paper, grape as the brand, sticker-bright accents */
+  --ink: #241B4B;
+  --muted: #5E5882;
+  --paper: #F5F2FF;
+  --surface: #FFFFFF;
+  --line: #DDD6F5;
+  --grape: #6C4DF6;
+  --grape-d: #4B31C9;
+  --sun: #FFC83D;
+  --coral: #FF6F59;
+  --mint: #35C6A5;
+  --sky: #4DA3FF;
+  --pink: #FF8DBB;
+  --ok: #0E7A5F;
+  --bad: #C2253B;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step--1: .875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: clamp(2rem, 1.5rem + 2vw, 3rem);
+
+  /* Space and shape */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-sm: 12px; --r-md: 18px; --r-lg: 28px; --r-pill: 999px;
+  --shadow: #241B4B;
+  --lift: 0 5px 0 var(--shadow);
+  --edge: #241B4B;
+  --on-ink: #FFFFFF;
+  --link: #4B31C9;
+  --focus: #6C4DF6;
+  --bad-bg: #FFF1F3;
+  --ok-bg: #ECFBF6;
+  --sk1: #E9E4FB;
+  --sk2: #F6F3FF;
+  color-scheme: light;
+}
+
+/* Dark theme: designed separately (deep indigo surfaces, softened borders, brighter accents), not inverted */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #F2EFFF;
+  --muted: #B9B0E0;
+  --paper: #14102B;
+  --surface: #1F1A3D;
+  --line: #3A3263;
+  --edge: #4B4380;
+  --shadow: #0A0720;
+  --on-ink: #14102B;
+  --link: #B3A4FF;
+  --focus: #B3A4FF;
+  --bad: #FF8A9B;
+  --ok: #5BE0B6;
+  --bad-bg: #3A1626;
+  --ok-bg: #10352C;
+  --sk1: #2A2350;
+  --sk2: #352D63;
+}
+
+/* ===== Dear Days v2: warm identity (cream, navy, sunshine, soft lavender / peach / sage) ===== */
+:root {
+  --ink: #1E2340;
+  --muted: #66647A;
+  --paper: #FBF6EC;
+  --surface: #FFFFFF;
+  --line: #EADFCB;
+  --edge: #E9DFCC;
+  --grape: #1E2340;      /* brand action colour is now deep navy */
+  --grape-d: #0E1128;
+  --sun: #FFC94A;
+  --coral: #F27D68;
+  --mint: #8FD0A9;
+  --pink: #F6B4B0;
+  --lav: #D9D0F7;
+  --peach: #FFC7B0;
+  --shadow: rgba(30, 35, 64, .14);
+  --lift: 0 14px 32px -18px rgba(30, 35, 64, .35);
+  --on-ink: #FFFFFF;
+  --link: #1E2340;
+  --focus: #1E2340;
+  --bad-bg: #FFF0ED;
+  --ok-bg: #EAF7EF;
+  --sk1: #F0E7D6;
+  --sk2: #F8F2E6;
+  --bt: #FFFFFF;          /* text colour on primary buttons */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+}
+:root[data-theme="dark"] {
+  --ink: #F6F1E7;
+  --muted: #B9B6CF;
+  --paper: #13162A;
+  --surface: #1D2140;
+  --line: #303560;
+  --edge: #2E3360;
+  --grape: #FFC94A;      /* in dark, the primary action glows sunshine */
+  --grape-d: #B88A1E;
+  --on-ink: #13162A;
+  --link: #FFD97A;
+  --focus: #FFD97A;
+  --shadow: rgba(0, 0, 0, .35);
+  --lift: 0 14px 32px -18px rgba(0, 0, 0, .7);
+  --bad-bg: #3A1A24;
+  --ok-bg: #16342B;
+  --sk1: #262A50;
+  --sk2: #323765;
+  --bt: #13162A;
+}
