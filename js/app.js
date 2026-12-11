@@ -3,32 +3,35 @@ import { supabase } from "./supabase.js";
 import { el, icon, stateBox, toast } from "./ui.js";
 import { renderAuth } from "./views/auth.js";
 import { renderToday } from "./views/today.js";
+import { renderTasks } from "./views/tasks.js";
 import { renderMe } from "./views/me.js";
+import { applyTheme } from "./lib/theme.js";
 
 const app = document.getElementById("app");
 const initialHash = location.hash; // may carry email-confirmation tokens or errors
 
-const NAV = [["today", "Today"], ["timeline", "Timeline"], ["calendar", "Calendar"], ["recap", "Recap"], ["me", "Me"]];
-const SOON = { timeline: "Timeline", calendar: "Calendar", recap: "Monthly recap", entry: "Writing" };
+const NAV = [["home", "Home"], ["tasks", "My Tasks"], ["discover", "Discover"], ["profile", "Profile"]];
+const SOON = { discover: "Discover" };
 
+applyTheme(); // keep the theme in sync (boot.js already applied it before first paint)
 let session = null;
 let notice = null; // message shown on the auth screen (e.g. expired email link)
 
-const routeOf = () => location.hash.replace(/^#\/?/, "").split(/[/?]/)[0] || "today";
+const routeOf = () => location.hash.replace(/^#\/?/, "").split(/[/?]/)[0] || "home";
 const go = (hash) => (location.hash === hash ? render() : (location.hash = hash));
 
 const soon = (title) =>
   el("section", { class: "stack" },
     el("h1", { class: "page-title" }, title),
-    stateBox({ title: "Coming in the next build", text: "This screen isn't built yet. Your journal and account are not affected.", actionLabel: "Back to Today", href: "#/today" }));
+    stateBox({ title: "Coming in the next build", text: "This screen isn't built yet. Your journal and account are not affected.", actionLabel: "Back to Today", href: "#/home" }));
 
 function render() {
   const route = routeOf();
 
   // Auth guard: every route except #/auth needs a session.
   if (!session && route !== "auth") return go("#/auth");
-  if (session && route === "auth") return go("#/today");
-  if (session && !SOON[route] && !NAV.some(([id]) => id === route)) return go("#/today");
+  if (session && route === "auth") return go("#/home");
+  if (session && !SOON[route] && !NAV.some(([id]) => id === route)) return go("#/home");
 
   app.replaceChildren();
 
@@ -39,12 +42,13 @@ function render() {
     return;
   }
 
-  const view = route === "today" ? renderToday({ session })
-             : route === "me" ? renderMe({ session })
+  const view = route === "home" ? renderToday({ session })
+             : route === "tasks" ? renderTasks()
+             : route === "profile" ? renderMe({ session })
              : soon(SOON[route]);
 
   const nav = el("nav", { class: "nav", "aria-label": "Main" },
-    el("a", { class: "brand", href: "#/today" }, el("i", { "aria-hidden": "true" }), "Dear Days"),
+    el("a", { class: "brand", href: "#/home" }, el("i", { "aria-hidden": "true" }), "Dear Days"),
     ...NAV.map(([id, label]) =>
       el("a", { class: "tab", href: `#/${id}`, "aria-current": id === route ? "page" : null }, icon(id), el("span", {}, label))));
 
@@ -71,7 +75,7 @@ async function boot() {
   // Returning from an email-confirmation link (tokens or an error arrive in the hash).
   if (/[#&](access_token|error)=/.test(initialHash)) {
     const params = new URLSearchParams(initialHash.slice(1));
-    history.replaceState(null, "", location.pathname + location.search + (session ? "#/today" : "#/auth"));
+    history.replaceState(null, "", location.pathname + location.search + (session ? "#/home" : "#/auth"));
     if (session) welcome = true;
     else notice = { kind: "err", text: `${params.get("error_description") || "That email link didn't work."} Log in, or sign up again to get a new link.` };
   }
@@ -80,7 +84,7 @@ async function boot() {
   supabase.auth.onAuthStateChange((_event, next) => {
     const changed = (next?.user?.id ?? null) !== (session?.user?.id ?? null);
     session = next;
-    if (changed) setTimeout(() => go(next ? "#/today" : "#/auth"), 0);
+    if (changed) setTimeout(() => go(next ? "#/home" : "#/auth"), 0);
   });
 
   window.addEventListener("hashchange", render);
